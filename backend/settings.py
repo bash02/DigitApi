@@ -26,7 +26,10 @@ SECRET_KEY = 'django-insecure-3p_u9qth$3!5cmlp-y(8-p2=&^5mbuf4g$1)$fwkgn&r-95_ie
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['192.168.43.151', "192.168.1.130", '127.0.0.1', '192.168.43.242', '0.0.0.0']
+ALLOWED_HOSTS = os.environ.get(
+    'DJANGO_ALLOWED_HOSTS',
+    '192.168.43.151,192.168.1.130,127.0.0.1,192.168.43.242,0.0.0.0',
+).split(',')
 
 CORS_ALLOWED_ORIGINS = ['http://localhost:3000']
 
